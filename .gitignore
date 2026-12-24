@@ -1,0 +1,17 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local test outputs
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+coverage/
+.pytest_cache/
+__pycache__/

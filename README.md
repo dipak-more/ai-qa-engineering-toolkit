@@ -1,0 +1,101 @@
+# AI QA Engineering Toolkit
+
+A reusable, phase-driven QA skill toolkit for Claude Code and Codex.
+
+## What this package contains
+
+- One master `qa` skill.
+- Ten specialist skills: UI, Functional, API, Database, AI, RAG, Automation, Performance, Security, Regression.
+- Claude Code project skills in `.claude/skills/`.
+- Codex project skills in `.agents/skills/`.
+- A PowerShell installer for personal/global skill locations.
+- A validation script for checking skill files and required guide directories.
+
+## Important: existing QA phase guides
+
+This package contains the skill controllers, not copies of your private or existing phase-guide content. Keep your existing folders at the repository root:
+
+```text
+AI_TESTING/
+API_TESTING/
+AUTOMATION_TESTING/
+DATABASE_TESTING/
+FUNCTIONAL_TESTING/
+PERFORMANCE_TESTING/
+RAG_TESTING/
+REGRESSION_TESTING/
+SECURITY_TESTING/
+UI_TESTING/
+```
+
+The skills discover the actual Markdown phase files inside these folders at runtime. They do not assume phase counts or fabricate missing guides.
+
+## Add to your existing QA folder
+
+1. Back up your existing QA folder.
+2. Extract this package into the root of your existing `QA` folder.
+3. If Windows asks whether to merge `.claude` or `.agents`, inspect existing files first. Do not overwrite your own custom skills without reviewing them.
+4. Open the QA folder itself as the workspace in Claude Code or Codex.
+5. In Claude Code, use `/skills` to inspect discovered skills, then try `/qa`.
+6. In Codex, inspect available skills using its skill interface; invoke a skill by its Codex-supported skill invocation syntax.
+
+## Commands
+
+Claude Code:
+
+```text
+/qa
+/qa-ui
+/qa-functional
+/qa-api
+/qa-database
+/qa-ai
+/qa-rag
+/qa-automation
+/qa-performance
+/qa-security
+/qa-regression
+```
+
+Pass phase arguments after the skill name, for example:
+
+```text
+/qa-rag phase 9
+/qa-security phase 8
+/qa-regression phase 14
+```
+
+The exact phase number must exist in the relevant guide folder.
+
+Codex uses the same skill directories and names, but its invocation UI/syntax may differ from Claude Code. Do not assume slash-command parity. Use Codex's skill discovery and invoke the named skill using the supported interface for your installed version.
+
+## Global installation (optional)
+
+Run PowerShell from the extracted toolkit directory:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\install-skills.ps1
+```
+
+The installer copies skills into user-level directories:
+- Claude Code: `$HOME\.claude\skills`
+- Codex: `$HOME\.agents\skills`
+
+It does not change your QA project files or install packages. Existing destination skills are skipped by default. Use `-Force` only after backing up and reviewing the destination files.
+
+## Validate
+
+```powershell
+.\scripts\validate-skills.ps1
+```
+
+Validation checks skill file structure and whether expected guide folders exist in the current directory. It does not execute tests.
+
+## Safety
+
+The skills default to read-only discovery. They must not modify repository files, install dependencies, alter CI/CD, mutate databases, run destructive production tests, expose secrets, or incur paid API/cloud costs without explicit approval for the specific action.
+
+## License
+
+MIT. Before publishing, ensure you own or have permission to distribute every included file and all separately maintained QA phase guides.
