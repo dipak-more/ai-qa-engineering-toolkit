@@ -2,6 +2,19 @@
 
 Use this template for reports from UI, functional, API, database, AI, RAG, automation, performance, security, and regression testing. Keep the common sections, complete the applicable domain sections, and mark irrelevant sections `NOT APPLICABLE`. Do not report results that were not observed.
 
+## Generating separate report files
+
+After an actual test execution, generate separate Markdown files in the root of the matching existing testing directory (for example, `UI_TESTING/` or `API_TESTING/`). Use only the corresponding sections and fields in this template:
+
+1. One `TEST_SCENARIO_<SCENARIO_ID>_<RUN_ID>.md` file per scenario, containing report information and that scenario's test scenario template.
+2. One `TEST_CASE_<TEST_CASE_ID>_<RUN_ID>.md` file per test case, containing report information and that test case's test case template.
+3. One `BUG_REPORT_<BUG_ID>_<RUN_ID>.md` file per confirmed defect, containing report information and that defect's bug report detail. If no defects are confirmed, do not create a bug report file; report zero confirmed defects in the summary.
+4. One `TEST_EXECUTION_SUMMARY_<RUN_ID>.md` file per run, containing report information, executive summary, scope and coverage, approach and environment, execution results, applicable domain-specific results, limitations, recommendations, and sign-off.
+
+Prefer the CI run ID; otherwise use a UTC timestamp in `YYYYMMDDTHHMMSSZ` format. Sanitize IDs for filenames by replacing characters that are invalid in filenames with hyphens. If a filename already exists, append a unique numeric suffix rather than overwriting it. Keep the summary linked to each scenario, test case, and bug report by filename and related IDs.
+
+Generate these files only after test execution, not for planning or discovery alone. Do not add report sections or fields outside this template.
+
 ## 1. Report information
 
 | Field | Value |

@@ -50,11 +50,12 @@ The specialist commands can also be invoked directly, e.g. `/qa-rag phase 9`.
 Use only `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, and `NOT APPLICABLE`. Never claim a test passed without execution evidence.
 
 
-## Standard report format
+## Standard report format and file generation
 
-- For every test-execution or final QA report, follow the repository-root `TEST_REPORT_TEMPLATE.md`. Keep the common summary, coverage, execution results, defect records, limitations, and next steps; complete relevant domain-specific sections and mark irrelevant ones `NOT APPLICABLE`.
-- Use the template's test scenario, test case, and bug report structures when creating those records. Preserve source evidence and use only approved data.
-- Do not report a test as `PASS` without execution evidence. Use the approved statuses and distinguish product defects from test or environment issues.
+- After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-summary file for the run, in the root of the corresponding existing module testing directory. For `/qa all`, generate files for each module that actually executes tests.
+- Use only the matching sections and fields from the repository-root `TEST_REPORT_TEMPLATE.md`. Follow its filename patterns and run-ID rules; sanitize record IDs for filenames and add a unique suffix if a filename already exists. Never overwrite a report.
+- If no defects are confirmed, do not create a bug report file; state zero confirmed defects in the execution summary. Do not invent results or defects; use the approved statuses and require evidence for `PASS`.
+- This user-approved report generation authorizes only these report files in the relevant module testing directory. Do not generate files for planning or discovery alone, or write other files without approval.
 
 ## Mandatory safety and repository-preservation policy
 

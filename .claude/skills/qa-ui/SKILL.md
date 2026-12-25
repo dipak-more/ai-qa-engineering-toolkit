@@ -47,11 +47,12 @@ Use only these statuses: `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, `NOT APPLICABLE`.
 A `PASS` requires execution evidence. Distinguish application defects from test defects, flaky behavior, unavailable dependencies, and environment failures.
 
 
-## Standard report format
+## Standard report format and file generation
 
-- For every test-execution or final QA report, follow the repository-root `TEST_REPORT_TEMPLATE.md`. Keep the common summary, coverage, execution results, defect records, limitations, and next steps; complete relevant domain-specific sections and mark irrelevant ones `NOT APPLICABLE`.
-- Use the template's test scenario, test case, and bug report structures when creating those records. Preserve source evidence and use only approved data.
-- Do not report a test as `PASS` without execution evidence. Use the approved statuses and distinguish product defects from test or environment issues.
+- After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-summary file for the run, in the root of this module's existing testing directory.
+- Use only the matching sections and fields from the repository-root `TEST_REPORT_TEMPLATE.md`. Follow its filename patterns and run-ID rules; sanitize record IDs for filenames and add a unique suffix if a filename already exists. Never overwrite a report.
+- If no defects are confirmed, do not create a bug report file; state zero confirmed defects in the execution summary. Do not invent results or defects; use the approved statuses and require evidence for `PASS`.
+- This user-approved report generation authorizes only these report files in this module's testing directory. Do not generate files for planning or discovery alone, or write other files without approval.
 
 ## Mandatory safety and repository-preservation policy
 
