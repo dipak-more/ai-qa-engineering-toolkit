@@ -49,8 +49,10 @@ A `PASS` requires execution evidence. Distinguish application defects from test 
 
 ## Standard report format and file generation
 
-- After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-summary file for the run, in the root of this module's existing testing directory.
-- Use only the matching sections and fields from the repository-root `TEST_REPORT_TEMPLATE.md`. Follow its filename patterns and run-ID rules; sanitize record IDs for filenames and add a unique suffix if a filename already exists. Never overwrite a report.
+- After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-log file and one summary/closure file for the run, in the root of this module's existing testing directory.
+- The standalone `TEST_EXECUTION_LOG_<RUN_ID>.md` file is mandatory for every completed or partially completed run, including runs where tests are blocked or not run. Populate it using the exact standalone log template in `TEST_REPORT_TEMPLATE.md`; an embedded log table, console output, or linked tool report alone does not satisfy this requirement. Do not mark the workflow complete until this file is created and populated.
+- `TEST_REPORT_TEMPLATE.md` is mandatory. Every generated scenario, test-case, bug-report, execution-log, and summary/closure file MUST use the exact corresponding structure and fields from that template. Do not substitute another format, omit required structure, or add report sections or fields; mark inapplicable fields `NOT APPLICABLE`.
+- Follow the template's filename patterns and run-ID rules; sanitize record IDs for filenames and add a unique suffix if a filename already exists. Never overwrite a report.
 - If no defects are confirmed, do not create a bug report file; state zero confirmed defects in the execution summary. Do not invent results or defects; use the approved statuses and require evidence for `PASS`.
 - This user-approved report generation authorizes only these report files in this module's testing directory. Do not generate files for planning or discovery alone, or write other files without approval.
 

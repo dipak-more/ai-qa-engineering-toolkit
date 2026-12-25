@@ -4,14 +4,15 @@ Use this template for reports from UI, functional, API, database, AI, RAG, autom
 
 ## Generating separate report files
 
-After an actual test execution, generate separate Markdown files in the root of the matching existing testing directory (for example, `UI_TESTING/` or `API_TESTING/`). Use only the corresponding sections and fields in this template:
+After an actual test execution, generate separate Markdown files in the root of the matching existing testing directory (for example, `UI_TESTING/` or `API_TESTING/`). This template is mandatory: every generated scenario, test-case, bug-report, execution-log, and summary/closure file MUST use the exact corresponding structure and fields below. Do not substitute another format, omit required structure, or add report sections or fields. Mark inapplicable fields `NOT APPLICABLE`.
 
 1. One `TEST_SCENARIO_<SCENARIO_ID>_<RUN_ID>.md` file per scenario, containing report information and that scenario's test scenario template.
 2. One `TEST_CASE_<TEST_CASE_ID>_<RUN_ID>.md` file per test case, containing report information and that test case's test case template.
 3. One `BUG_REPORT_<BUG_ID>_<RUN_ID>.md` file per confirmed defect, containing report information and that defect's bug report detail. If no defects are confirmed, do not create a bug report file; report zero confirmed defects in the summary.
-4. One `TEST_EXECUTION_SUMMARY_<RUN_ID>.md` file per run, containing report information, executive summary, scope and coverage, approach and environment, execution results, applicable domain-specific results, limitations, recommendations, and sign-off.
+4. One `TEST_EXECUTION_LOG_<RUN_ID>.md` file per run, containing report information, commands or manual procedures, environment and tool versions, start/end times, exit code when applicable, and a chronological record of test steps, actual outcomes, statuses, durations, and evidence references. Include only sanitized output summaries or references to logs; never include secrets or sensitive data.
+5. One `TEST_SUMMARY_CLOSURE_<RUN_ID>.md` file per run, containing report information, executive summary, scope and coverage, approach and environment, aggregate execution results, applicable domain-specific results, limitations and residual risks, recommendations, closure decision, and sign-off.
 
-Prefer the CI run ID; otherwise use a UTC timestamp in `YYYYMMDDTHHMMSSZ` format. Sanitize IDs for filenames by replacing characters that are invalid in filenames with hyphens. If a filename already exists, append a unique numeric suffix rather than overwriting it. Keep the summary linked to each scenario, test case, and bug report by filename and related IDs.
+Prefer the CI run ID; otherwise use a UTC timestamp in `YYYYMMDDTHHMMSSZ` format. Sanitize IDs for filenames by replacing characters that are invalid in filenames with hyphens. If a filename already exists, append a unique numeric suffix rather than overwriting it. Keep the execution log and summary/closure report linked to every scenario, test case, and bug report by filename and related IDs.
 
 Generate these files only after test execution, not for planning or discovery alone. Do not add report sections or fields outside this template.
 
@@ -106,6 +107,68 @@ Copy this section for each test that needs step-level detail.
 - **Evidence:** `[Screenshot, trace, log, query result, report, or other reference]`
 - **Defect:** `[Linked defect ID or N/A]`
 - **Notes:** `[Flakiness, test issue, limitation, or other context]`
+
+### Test execution log record
+
+Include one chronological row for each executed step or meaningful test event. Record actual observations and reference the underlying evidence; do not copy secrets or unredacted sensitive output.
+
+| Timestamp | Test ID | Step / event | Expected result | Actual result / sanitized output | Status | Duration | Evidence / log reference |
+|---|---|---|---|---|---|---|---|
+| `[Time]` | `[ID]` | `[Action or event]` | `[Expected]` | `[Observed]` | `[Status]` | `[Duration]` | `[Reference]` |
+
+### Standalone test execution log file template
+
+Create `TEST_EXECUTION_LOG_<RUN_ID>.md` as a separate file for every completed or partially completed test run. This file is required even when some or all tests are blocked or not run. Copy and fill in this structure; do not treat a table embedded in another report, a console output, or a link to a tool report as a substitute for this log.
+
+```markdown
+# Test Execution Log
+
+## Run information
+
+| Field | Value |
+|---|---|
+| Report ID | `[ID]` |
+| Test area | `[UI / Functional / API / Database / AI / RAG / Automation / Performance / Security / Regression]` |
+| Run ID | `[CI run ID or UTC timestamp]` |
+| Build / version / commit | `[Value]` |
+| Environment | `[Authorized environment; no secrets]` |
+| Start time | `[Timestamp and timezone]` |
+| End time | `[Timestamp and timezone, or NOT RUN]` |
+| Overall status | `[PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE]` |
+| Executed by | `[Name or automation identity]` |
+| Tools and versions | `[Runner and relevant tool versions]` |
+
+## Commands and procedures
+
+| Sequence | Command or manual procedure | Exit code | Result / notes |
+|---:|---|---|---|
+| 1 | `[Exact command or concise manual procedure]` | `[Code / NOT APPLICABLE]` | `[Sanitized outcome]` |
+
+## Chronological execution entries
+
+| Timestamp | Phase | Test ID | Step / event | Expected result | Actual result / sanitized output | Status | Duration | Evidence reference |
+|---|---|---|---|---|---|---|---|---|
+| `[Timestamp]` | `[Phase or N/A]` | `[ID]` | `[Action or event]` | `[Expected]` | `[Observed]` | `[PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE]` | `[Duration]` | `[Artifact or log reference]` |
+
+## Run counts
+
+| Status | Count |
+|---|---:|
+| PASS | `[0]` |
+| FAIL | `[0]` |
+| BLOCKED | `[0]` |
+| NOT RUN | `[0]` |
+| NOT APPLICABLE | `[0]` |
+| **Total** | `[0]` |
+
+## Linked reports and notes
+
+- Scenario files: `[Filenames or None]`
+- Test case files: `[Filenames or None]`
+- Bug reports: `[Filenames or None; zero confirmed defects if none]`
+- Summary / closure file: `[Filename]`
+- Constraints, interruptions, or sanitized diagnostic references: `[Details or None]`
+```
 
 ## 6. Test scenario template
 
@@ -260,7 +323,11 @@ Complete the applicable subsection(s); mark others `NOT APPLICABLE`.
 |---|---|---|---|---|
 | `[Action]` | `[Owner]` | `[Priority]` | `[Date / target]` | `[ID or N/A]` |
 
-## 12. Sign-off
+## 12. Summary closure and sign-off
+
+**Closure status:** `[CLOSED / OPEN / BLOCKED]`
+
+**Closure rationale:** `[Why the test effort is closed or what remains open.]`
 
 | Role | Name | Decision | Date | Notes |
 |---|---|---|---|---|
