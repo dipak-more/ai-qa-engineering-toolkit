@@ -55,7 +55,10 @@ Claude Code:
 /qa-performance
 /qa-security
 /qa-regression
+/qa-toolchain-setup
 ```
+
+Use `/qa-toolchain-setup [project path] [all or module names] [inventory or install]` to discover the tools and prerequisites for applicable QA methods. It inventories by default and requires approval of the exact installation plan before downloading or changing project files.
 
 Pass phase arguments after the skill name, for example:
 
@@ -67,7 +70,7 @@ Pass phase arguments after the skill name, for example:
 
 The exact phase number must exist in the relevant guide folder.
 
-Codex uses the same skill directories and names, but its invocation UI/syntax may differ from Claude Code. Do not assume slash-command parity. Use Codex's skill discovery and invoke the named skill using the supported interface for your installed version.
+Codex uses the same skill directories and names, but its invocation UI/syntax may differ from Claude Code. Do not assume slash-command parity. Use Codex's skill discovery and invoke the named skill using the supported interface for your installed version. The `qa-toolchain-setup` skill inventories tools and prerequisites, and asks approval before downloading or changing project files.
 
 ## Global installation (optional)
 

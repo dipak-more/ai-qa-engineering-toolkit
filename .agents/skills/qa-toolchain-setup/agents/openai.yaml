@@ -1,0 +1,4 @@
+interface:
+  display_name: "QA Toolchain Setup"
+policy:
+  allow_implicit_invocation: false
