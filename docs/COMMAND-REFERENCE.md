@@ -6,11 +6,13 @@ Use `/project-discovery [project path] [approved external output directory]` fir
 
 Use `/qa` to list and route modules. Use specialist commands such as `/qa-ui` and `/qa-rag`. Pass `phase N`, `list`, `plan`, or `report` as arguments. Use `/qa-toolchain-setup [project path] [all or module names] [inventory or install]` to inspect test-tool requirements; it requires approval before installation.
 
+Test attempts automatically produce the applicable `TEST_REPORT_TEMPLATE.md` files and a template-shaped summary/closure response in the conversation. No separate report request is needed.
+
 ## Codex
 
 The `.agents/skills/<skill-name>/SKILL.md` copies make the skills discoverable to Codex. Codex's invocation syntax and UI are not guaranteed to be identical to Claude Code's slash commands. Use the skill selector/discovery supported by your installed Codex version.
 
-Run `project-discovery` before QA commands using the Codex skill selector. Specialist skills require the complete, current external artifact pack. The `qa-toolchain-setup` skill inventories tools and prerequisites for applicable testing methods, and asks approval before downloading or changing project files.
+Run `project-discovery` before QA commands using the Codex skill selector. Specialist skills require the complete, current external artifact pack. Test attempts automatically produce the applicable `TEST_REPORT_TEMPLATE.md` files and a template-shaped summary/closure response. The `qa-toolchain-setup` skill inventories tools and prerequisites for applicable testing methods, and asks approval before downloading or changing project files.
 
 ## Phase discovery
 

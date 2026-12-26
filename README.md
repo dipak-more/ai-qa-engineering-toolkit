@@ -62,6 +62,8 @@ Claude Code:
 
 Run `/project-discovery [project path] [approved external output directory]` before QA planning, reporting, or execution. It produces a 12-file evidence-backed architecture pack outside the target project; subsequent QA skills require that pack and cite its relevant documents.
 
+After any test attempt, QA skills automatically generate the applicable files from `TEST_REPORT_TEMPLATE.md` and return a filled summary/closure report in the conversation. They do not ask whether you want a report.
+
 Use `/qa-toolchain-setup [project path] [all or module names] [inventory or install]` to discover the tools and prerequisites for applicable QA methods. It inventories by default and requires approval of the exact installation plan before downloading or changing project files.
 
 Pass phase arguments after the skill name, for example:

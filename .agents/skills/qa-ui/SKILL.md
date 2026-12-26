@@ -55,6 +55,10 @@ A `PASS` requires execution evidence. Distinguish application defects from test 
 
 ## Standard report format and file generation
 
+### Automatic template-shaped results
+
+Never ask whether the user wants a report. After each completed, partial, or blocked test attempt, automatically generate the applicable report files using the exact `TEST_REPORT_TEMPLATE.md` structures and return the filled summary/closure structure in the final response. Include observed status counts, confirmed-defect count, limitations, and links to generated files; keep detailed scenarios, cases, defects, and chronological logs in their separate files. Mark inapplicable fields `NOT APPLICABLE` and never invent results. Planning or discovery without a test attempt does not produce test-execution reports.
+
 - After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-log file and one summary/closure file for the run, in the root of this module's existing testing directory.
 - The standalone `TEST_EXECUTION_LOG_<RUN_ID>.md` file is mandatory for every completed or partially completed run, including runs where tests are blocked or not run. Populate it using the exact standalone log template in `TEST_REPORT_TEMPLATE.md`; an embedded log table, console output, or linked tool report alone does not satisfy this requirement. Do not mark the workflow complete until this file is created and populated.
 - `TEST_REPORT_TEMPLATE.md` is mandatory. Every generated scenario, test-case, bug-report, execution-log, and summary/closure file MUST use the exact corresponding structure and fields from that template. Do not substitute another format, omit required structure, or add report sections or fields; mark inapplicable fields `NOT APPLICABLE`.

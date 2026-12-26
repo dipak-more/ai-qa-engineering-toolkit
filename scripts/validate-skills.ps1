@@ -56,6 +56,12 @@ foreach ($RelativeRoot in $SkillRoots) {
             Write-Host "[FAIL] Missing mandatory project-discovery gate: $SkillFile" -ForegroundColor Red
             $Failures++
         }
+        if ($Content -match '(?im)^### Automatic template-shaped results\s*$') {
+            Write-Host "[PASS] Automatic template reporting: $RelativeRoot\$SkillName"
+        } else {
+            Write-Host "[FAIL] Missing automatic template reporting rule: $SkillFile" -ForegroundColor Red
+            $Failures++
+        }
     }
 
     $DiscoveryGuide = Join-Path (Join-Path $SkillRoot "project-discovery") "resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
@@ -89,10 +95,10 @@ if ((Test-Path $CodexDiscoveryMetadata) -and ((Get-Content -Path $CodexDiscovery
 }
 
 $ReportTemplate = Join-Path $PSScriptRoot "..\TEST_REPORT_TEMPLATE.md"
-if ((Test-Path $ReportTemplate) -and ((Get-Content -Path $ReportTemplate -Raw) -match '\| Project discovery pack \|')) {
-    Write-Host "[PASS] Test report discovery reference field"
+if ((Test-Path $ReportTemplate) -and ((Get-Content -Path $ReportTemplate -Raw) -match '(?m)^## Automatic template-shaped results')) {
+    Write-Host "[PASS] Automatic template delivery contract"
 } else {
-    Write-Host "[FAIL] Missing project discovery reference in TEST_REPORT_TEMPLATE.md" -ForegroundColor Red
+    Write-Host "[FAIL] Missing automatic template delivery contract in TEST_REPORT_TEMPLATE.md" -ForegroundColor Red
     $Failures++
 }
 

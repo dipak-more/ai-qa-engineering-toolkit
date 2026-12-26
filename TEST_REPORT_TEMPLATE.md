@@ -6,6 +6,12 @@ Use this template for reports from UI, functional, API, database, AI, RAG, autom
 
 After an actual test execution, generate separate Markdown files in the root of the matching existing testing directory (for example, `UI_TESTING/` or `API_TESTING/`). This template is mandatory: every generated scenario, test-case, bug-report, execution-log, and summary/closure file MUST use the exact corresponding structure and fields below. Do not substitute another format, omit required structure, or add report sections or fields. Mark inapplicable fields `NOT APPLICABLE`.
 
+## Automatic template-shaped results
+
+Test reporting is automatic. Never ask whether the user wants a report or wait for a separate report request after testing. A request to execute tests uses the toolkit's already-approved report generation policy: create the applicable separate files below and return the completed summary/closure report in the final response using this template's sections 1–5, applicable domain sections in 9, and sections 10–12, in that order. Include the section 5 test-execution-results table. Mark inapplicable fields `NOT APPLICABLE`.
+
+The final response is not a free-form recap or links-only message. Include observed statuses/counts, confirmed-defect count, limitations, and links/references to the generated scenario, case, bug, execution-log, and summary files. Keep detailed scenario, test-case, and bug structures in their separate files; the response summarizes them using the template's summary/closure structure. For a completed, partial, or blocked test attempt, report what ran and what did not. Never invent results. Planning or discovery without a test attempt does not produce test-execution reports.
+
 1. One `TEST_SCENARIO_<SCENARIO_ID>_<RUN_ID>.md` file per scenario, containing report information and that scenario's test scenario template.
 2. One `TEST_CASE_<TEST_CASE_ID>_<RUN_ID>.md` file per test case, containing report information and that test case's test case template.
 3. One `BUG_REPORT_<BUG_ID>_<RUN_ID>.md` file per confirmed defect, containing report information and that defect's bug report detail. If no defects are confirmed, do not create a bug report file; report zero confirmed defects in the summary.
