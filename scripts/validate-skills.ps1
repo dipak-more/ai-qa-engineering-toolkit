@@ -62,6 +62,12 @@ foreach ($RelativeRoot in $SkillRoots) {
             Write-Host "[FAIL] Missing automatic template reporting rule: $SkillFile" -ForegroundColor Red
             $Failures++
         }
+        if ($Content -match '(?i)qa-template.*recover only the missing reports') {
+            Write-Host "[PASS] Report recovery fallback: $RelativeRoot\$SkillName"
+        } else {
+            Write-Host "[FAIL] Missing qa-template recovery fallback: $SkillFile" -ForegroundColor Red
+            $Failures++
+        }
     }
 
     $DiscoveryGuide = Join-Path (Join-Path $SkillRoot "project-discovery") "resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
@@ -71,6 +77,43 @@ foreach ($RelativeRoot in $SkillRoots) {
         Write-Host "[FAIL] Missing Phase 0 guide: $DiscoveryGuide" -ForegroundColor Red
         $Failures++
     }
+}
+
+$ClaudeTemplateSkill = Join-Path $PSScriptRoot "..\.claude\skills\qa-template\SKILL.md"
+$CodexTemplateSkill = Join-Path $PSScriptRoot "..\.agents\skills\qa-template\SKILL.md"
+$CodexTemplateMetadata = Join-Path $PSScriptRoot "..\.agents\skills\qa-template\agents\openai.yaml"
+if ((Test-Path $ClaudeTemplateSkill) -and (Test-Path $CodexTemplateSkill)) {
+    $ClaudeTemplateContent = Get-Content -Path $ClaudeTemplateSkill -Raw
+    $CodexTemplateContent = Get-Content -Path $CodexTemplateSkill -Raw
+    $ComparableClaudeTemplateContent = $ClaudeTemplateContent -replace '(?m)^argument-hint:.*\r?\n', ''
+    $ComparableClaudeTemplateContent = $ComparableClaudeTemplateContent -replace '(?m)^disable-model-invocation:.*\r?\n', ''
+    if ($ComparableClaudeTemplateContent -ceq $CodexTemplateContent) {
+        Write-Host "[PASS] qa-template skill copies match"
+    } else {
+        Write-Host "[FAIL] qa-template skill copies differ" -ForegroundColor Red
+        $Failures++
+    }
+    if ($ClaudeTemplateContent -match '(?im)^disable-model-invocation:\s*true\s*$') {
+        Write-Host "[PASS] Claude qa-template is explicit-invocation only"
+    } else {
+        Write-Host "[FAIL] Claude qa-template must be explicit-invocation only" -ForegroundColor Red
+        $Failures++
+    }
+    if ($ClaudeTemplateContent -match 'TEST_REPORT_TEMPLATE\.md' -and $ClaudeTemplateContent -match '(?i)does not execute or rerun tests') {
+        Write-Host "[PASS] qa-template evidence-only reporting contract"
+    } else {
+        Write-Host "[FAIL] qa-template is missing its evidence-only reporting contract" -ForegroundColor Red
+        $Failures++
+    }
+} else {
+    Write-Host "[FAIL] Missing qa-template skill copy" -ForegroundColor Red
+    $Failures++
+}
+if ((Test-Path $CodexTemplateMetadata) -and ((Get-Content -Path $CodexTemplateMetadata -Raw) -match 'allow_implicit_invocation:\s*false')) {
+    Write-Host "[PASS] Codex qa-template invocation policy"
+} else {
+    Write-Host "[FAIL] Missing Codex qa-template invocation policy" -ForegroundColor Red
+    $Failures++
 }
 
 $ClaudeGuide = Join-Path $PSScriptRoot "..\.claude\skills\project-discovery\resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"

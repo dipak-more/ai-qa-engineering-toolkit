@@ -45,6 +45,7 @@ Read `PROJECT_OVERVIEW.md`, `BUSINESS_DOMAIN_ANALYSIS.md`, `TECHNICAL_RISK_REGIS
 - `/qa` — list available modules and ask which to use.
 - `/qa ui` — route to UI testing.
 - `/qa api` — route to API testing.
+- `/qa-template [module] [run ID] [evidence path]` — recover missing or incomplete reports from existing run evidence without rerunning tests.
 - `/qa rag phase 9` — route to RAG retrieval phase 9.
 - `/qa security phase 8` — route to security phase 8.
 - `/qa regression report` — consolidate available regression evidence.
@@ -62,7 +63,7 @@ Use only `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, and `NOT APPLICABLE`. Never claim
 
 ### Automatic template-shaped results
 
-Never ask whether the user wants a report. After each completed, partial, or blocked test attempt, automatically generate the applicable report files using the exact `TEST_REPORT_TEMPLATE.md` structures and return the filled summary/closure structure in the final response. Include observed status counts, confirmed-defect count, limitations, and links to generated files; keep detailed scenarios, cases, defects, and chronological logs in their separate files. Mark inapplicable fields `NOT APPLICABLE` and never invent results. Planning or discovery without a test attempt does not produce test-execution reports.
+Never ask whether the user wants a report. After each completed, partial, or blocked test attempt, automatically generate the applicable report files using the exact `TEST_REPORT_TEMPLATE.md` structures and return the filled summary/closure structure in the final response. Include observed status counts, confirmed-defect count, limitations, and links to generated files; keep detailed scenarios, cases, defects, and chronological logs in their separate files. Mark inapplicable fields `NOT APPLICABLE` and never invent results. Planning or discovery without a test attempt does not produce test-execution reports. If automatic report generation is missing or incomplete, use `qa-template` to recover only the missing reports from existing run evidence; do not rerun tests or ask whether reports are wanted.
 
 - After each actual test execution, generate one Markdown file per scenario, one per test case, and one per confirmed bug, plus one execution-log file and one summary/closure file for the run, in the root of the corresponding existing module testing directory. For `/qa all`, generate files for each module that actually executes tests.
 - The standalone `TEST_EXECUTION_LOG_<RUN_ID>.md` file is mandatory for every completed or partially completed run, including runs where tests are blocked or not run. Populate it using the exact standalone log template in `TEST_REPORT_TEMPLATE.md`; an embedded log table, console output, or linked tool report alone does not satisfy this requirement. Do not mark the workflow complete until this file is created and populated.

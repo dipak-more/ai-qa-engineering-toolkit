@@ -1,0 +1,5 @@
+interface:
+  display_name: "QA Template Report Recovery"
+  short_description: "Rebuild missing test reports from evidence"
+policy:
+  allow_implicit_invocation: false
