@@ -2,13 +2,15 @@
 
 ## Claude Code
 
+Use `/project-discovery [project path] [approved external output directory]` first to generate the evidence-backed 12-document project architecture pack outside the target repository. All QA planning, reporting, and test-execution commands require a complete, current pack.
+
 Use `/qa` to list and route modules. Use specialist commands such as `/qa-ui` and `/qa-rag`. Pass `phase N`, `list`, `plan`, or `report` as arguments. Use `/qa-toolchain-setup [project path] [all or module names] [inventory or install]` to inspect test-tool requirements; it requires approval before installation.
 
 ## Codex
 
 The `.agents/skills/<skill-name>/SKILL.md` copies make the skills discoverable to Codex. Codex's invocation syntax and UI are not guaranteed to be identical to Claude Code's slash commands. Use the skill selector/discovery supported by your installed Codex version.
 
-The `qa-toolchain-setup` skill inventories tools and prerequisites for applicable testing methods, and asks approval before downloading or changing project files.
+Run `project-discovery` before QA commands using the Codex skill selector. Specialist skills require the complete, current external artifact pack. The `qa-toolchain-setup` skill inventories tools and prerequisites for applicable testing methods, and asks approval before downloading or changing project files.
 
 ## Phase discovery
 

@@ -22,6 +22,12 @@ Act as a Principal QA Engineer coordinating the user's existing QA testing toolk
 | Security | `SECURITY_TESTING/` | `qa-security` |
 | Regression | `REGRESSION_TESTING/` | `qa-regression` |
 
+## Mandatory project-discovery gate
+
+Before routing any `plan`, `phase`, `all`, `report`, or test-execution request, require the complete, current 12-document discovery pack in the user's approved external output directory. Its `PROJECT_OVERVIEW.md` must identify the same target repository and source snapshot. If the location is unknown, the pack is missing/incomplete, the target differs, or architecture-relevant source/configuration changed after discovery, stop and route to `project-discovery`; resume QA only after the pack is verified. Listing modules or phase filenames is exempt.
+
+Read `PROJECT_OVERVIEW.md`, `BUSINESS_DOMAIN_ANALYSIS.md`, `TECHNICAL_RISK_REGISTER.md`, `UNKNOWN_AND_ASSUMPTIONS.md`, and the architecture/data-flow documents relevant to the requested module. Cite applicable discovery files in plans and test reports. Before every later phase, review previous phase results, execution logs, closure reports, defects, blocked/flaky checks, and coverage gaps; avoid duplicate tests and carry lessons forward. If architecture changes, name affected discovery documents and QA phases and require targeted rediscovery before testing.
+
 ## How to respond
 
 1. Identify the repository root and inspect which of the guide directories actually exist.
@@ -42,6 +48,8 @@ Act as a Principal QA Engineer coordinating the user's existing QA testing toolk
 - `/qa rag phase 9` — route to RAG retrieval phase 9.
 - `/qa security phase 8` — route to security phase 8.
 - `/qa regression report` — consolidate available regression evidence.
+
+Use `/project-discovery` before starting a testing workflow.
 
 The specialist commands can also be invoked directly, e.g. `/qa-rag phase 9`.
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Discovery"
+  short_description: "Map project architecture before QA testing"
+policy:
+  allow_implicit_invocation: false

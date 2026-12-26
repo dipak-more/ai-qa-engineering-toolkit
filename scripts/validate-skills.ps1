@@ -9,6 +9,10 @@ $ExpectedGuides = @(
     "AI_TESTING", "RAG_TESTING", "AUTOMATION_TESTING", "PERFORMANCE_TESTING",
     "SECURITY_TESTING", "REGRESSION_TESTING"
 )
+$TestingSkills = @(
+    "qa", "qa-ui", "qa-functional", "qa-api", "qa-database", "qa-ai",
+    "qa-rag", "qa-automation", "qa-performance", "qa-security", "qa-regression"
+)
 
 $Failures = 0
 foreach ($RelativeRoot in $SkillRoots) {
@@ -34,6 +38,62 @@ foreach ($RelativeRoot in $SkillRoots) {
             $Failures++
         }
     }
+}
+
+foreach ($RelativeRoot in $SkillRoots) {
+    $SkillRoot = Join-Path $PSScriptRoot "..\$RelativeRoot"
+    foreach ($SkillName in $TestingSkills) {
+        $SkillFile = Join-Path (Join-Path $SkillRoot $SkillName) "SKILL.md"
+        if (-not (Test-Path $SkillFile)) {
+            Write-Host "[FAIL] Missing testing skill: $SkillFile" -ForegroundColor Red
+            $Failures++
+            continue
+        }
+        $Content = Get-Content -Path $SkillFile -Raw
+        if ($Content -match '(?im)^## Mandatory project-discovery (gate|prerequisite)\s*$') {
+            Write-Host "[PASS] Discovery gate: $RelativeRoot\$SkillName"
+        } else {
+            Write-Host "[FAIL] Missing mandatory project-discovery gate: $SkillFile" -ForegroundColor Red
+            $Failures++
+        }
+    }
+
+    $DiscoveryGuide = Join-Path (Join-Path $SkillRoot "project-discovery") "resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
+    if (Test-Path $DiscoveryGuide) {
+        Write-Host "[PASS] Phase 0 guide: $RelativeRoot\project-discovery\resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
+    } else {
+        Write-Host "[FAIL] Missing Phase 0 guide: $DiscoveryGuide" -ForegroundColor Red
+        $Failures++
+    }
+}
+
+$ClaudeGuide = Join-Path $PSScriptRoot "..\.claude\skills\project-discovery\resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
+$CodexGuide = Join-Path $PSScriptRoot "..\.agents\skills\project-discovery\resources\PHASE_0_PROJECT_DISCOVERY_AND_ARCHITECTURE.md"
+if ((Test-Path $ClaudeGuide) -and (Test-Path $CodexGuide)) {
+    $ClaudeGuideContent = Get-Content -Path $ClaudeGuide -Raw
+    $CodexGuideContent = Get-Content -Path $CodexGuide -Raw
+    if ($ClaudeGuideContent -ceq $CodexGuideContent) {
+        Write-Host "[PASS] Phase 0 guide copies match"
+    } else {
+        Write-Host "[FAIL] Phase 0 guide copies differ" -ForegroundColor Red
+        $Failures++
+    }
+}
+
+$CodexDiscoveryMetadata = Join-Path $PSScriptRoot "..\.agents\skills\project-discovery\agents\openai.yaml"
+if ((Test-Path $CodexDiscoveryMetadata) -and ((Get-Content -Path $CodexDiscoveryMetadata -Raw) -match 'allow_implicit_invocation:\s*false')) {
+    Write-Host "[PASS] Codex project-discovery invocation policy"
+} else {
+    Write-Host "[FAIL] Missing Codex project-discovery invocation policy" -ForegroundColor Red
+    $Failures++
+}
+
+$ReportTemplate = Join-Path $PSScriptRoot "..\TEST_REPORT_TEMPLATE.md"
+if ((Test-Path $ReportTemplate) -and ((Get-Content -Path $ReportTemplate -Raw) -match '\| Project discovery pack \|')) {
+    Write-Host "[PASS] Test report discovery reference field"
+} else {
+    Write-Host "[FAIL] Missing project discovery reference in TEST_REPORT_TEMPLATE.md" -ForegroundColor Red
+    $Failures++
 }
 
 foreach ($Guide in $ExpectedGuides) {

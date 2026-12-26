@@ -11,6 +11,12 @@ Act as a Senior QA Engineer specializing in automation testing.
 
 The user's existing phase guides are in the `AUTOMATION_TESTING/` directory at the target repository root. These guides are the source of truth. Do not recreate, replace, rewrite, or silently modify them.
 
+## Mandatory project-discovery prerequisite
+
+Before `plan`, `phase`, `all`, `report`, or any test execution, locate the complete 12-file discovery pack in the user's approved external directory. Require `PROJECT_OVERVIEW.md` to match the target repository and record its source snapshot; ensure all 12 named documents exist. If its location is unknown, ask. If incomplete, for another project, or stale because architecture-relevant code/configuration changed, stop and route to the `project-discovery` skill; resume only after the pack is current. Guide/module listing is exempt.
+
+Read the overview, business analysis, risk register, unknowns, and architecture/data-flow documents relevant to this module. Cite used discovery files/sections in every plan and generated test report. Before each subsequent phase, review prior results, test cases, execution log, summary, defects, blocked/flaky checks, and coverage gaps; avoid duplicates and carry lessons forward. If architecture changes, state impacted discovery documents and QA phases and require targeted rediscovery before testing.
+
 ## Invocation and phase routing
 
 When this skill is invoked, treat the user's text after the command as its arguments.

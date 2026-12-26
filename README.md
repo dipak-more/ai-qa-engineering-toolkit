@@ -6,6 +6,7 @@ A reusable, phase-driven QA skill toolkit for Claude Code and Codex.
 
 - One master `qa` skill.
 - Ten specialist skills: UI, Functional, API, Database, AI, RAG, Automation, Performance, Security, Regression.
+- One mandatory `project-discovery` skill that maps the application before QA work.
 - Claude Code project skills in `.claude/skills/`.
 - Codex project skills in `.agents/skills/`.
 - A PowerShell installer for personal/global skill locations.
@@ -13,7 +14,7 @@ A reusable, phase-driven QA skill toolkit for Claude Code and Codex.
 
 ## Important: existing QA phase guides
 
-This package contains the skill controllers, not copies of your private or existing phase-guide content. Keep your existing folders at the repository root:
+This package contains the skill controllers, not copies of your private or existing module phase-guide content. The one bundled phase guide is the toolkit-owned Phase 0 project-discovery procedure inside the `project-discovery` skill; its generated project documents stay outside the application repository. Keep your existing module folders at the repository root:
 
 ```text
 AI_TESTING/
@@ -55,8 +56,11 @@ Claude Code:
 /qa-performance
 /qa-security
 /qa-regression
+/project-discovery
 /qa-toolchain-setup
 ```
+
+Run `/project-discovery [project path] [approved external output directory]` before QA planning, reporting, or execution. It produces a 12-file evidence-backed architecture pack outside the target project; subsequent QA skills require that pack and cite its relevant documents.
 
 Use `/qa-toolchain-setup [project path] [all or module names] [inventory or install]` to discover the tools and prerequisites for applicable QA methods. It inventories by default and requires approval of the exact installation plan before downloading or changing project files.
 
@@ -70,7 +74,7 @@ Pass phase arguments after the skill name, for example:
 
 The exact phase number must exist in the relevant guide folder.
 
-Codex uses the same skill directories and names, but its invocation UI/syntax may differ from Claude Code. Do not assume slash-command parity. Use Codex's skill discovery and invoke the named skill using the supported interface for your installed version. The `qa-toolchain-setup` skill inventories tools and prerequisites, and asks approval before downloading or changing project files.
+Codex uses the same skill directories and names, but its invocation UI/syntax may differ from Claude Code. Do not assume slash-command parity. Use Codex's skill discovery and invoke the named skill using the supported interface for your installed version. Run `project-discovery` before testing; subsequent skills require its complete, current external artifact pack. The `qa-toolchain-setup` skill inventories tools and prerequisites, and asks approval before downloading or changing project files.
 
 ## Global installation (optional)
 

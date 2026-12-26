@@ -29,6 +29,7 @@ Generate these files only after test execution, not for planning or discovery al
 | Report owner | `[Name or team]` |
 | Requirements / change under test | `[Links or IDs]` |
 | Test run / CI job | `[Link or identifier]` |
+| Project discovery pack | `[Approved external directory, source snapshot, and relevant discovery documents]` |
 
 ## 2. Executive summary
 
@@ -132,6 +133,7 @@ Create `TEST_EXECUTION_LOG_<RUN_ID>.md` as a separate file for every completed o
 | Run ID | `[CI run ID or UTC timestamp]` |
 | Build / version / commit | `[Value]` |
 | Environment | `[Authorized environment; no secrets]` |
+| Project discovery pack | `[Approved external directory, source snapshot, and relevant discovery documents]` |
 | Start time | `[Timestamp and timezone]` |
 | End time | `[Timestamp and timezone, or NOT RUN]` |
 | Overall status | `[PASS / FAIL / BLOCKED / NOT RUN / NOT APPLICABLE]` |
